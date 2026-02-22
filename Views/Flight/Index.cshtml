@@ -1,0 +1,51 @@
+@model IEnumerable<Flight.Models.FlightModel>
+
+@{
+    ViewBag.Title = "Flight List";
+}
+
+<h2>Flight List</h2>
+
+<a asp-action="Create" class="btn btn-success mb-3">
+    Add Flight
+</a>
+
+<table class="table table-bordered table-striped">
+    <thead class="table-primary">
+        <tr>
+            <th>Flight Number</th>
+            <th>From</th>
+            <th>To</th>
+            <th>Date</th>
+            <th>Price</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.FlightNumber</td>
+                <td>@item.From</td>
+                <td>@item.To</td>
+                <td>@item.Date.ToShortDateString()</td>
+                <td>$@item.Price</td>
+                <td>
+                    <a asp-action="Edit"
+                       asp-route-id="@item.FlightId"
+                       asp-route-slug="@item.Slug"
+                       class="btn btn-sm btn-info">
+                        Edit
+                    </a>
+
+                    <a asp-action="Delete"
+                       asp-route-id="@item.FlightId"
+                       asp-route-slug="@item.Slug"
+                       class="btn btn-sm btn-danger">
+                        Delete
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
